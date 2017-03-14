@@ -1,1 +1,1 @@
-Welcome to the single-sign-on-docs wiki!
+* [Demo SSO client using OpenID Connect](openid_connect_demo_client)
