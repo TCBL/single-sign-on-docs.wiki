@@ -5,7 +5,7 @@ Before implementing something, it is not a bad idea to read a bit about the prot
 The Gluu-specific documentation on OpenID Connect can be found [here](https://gluu.org/docs/integrate/openid-connect/).
 
 ## 1. Find a client library
-While OpenID Connect is still in development, there are some working [libraries](http://openid.net/developers/libraries/) out there that can make your life easy. These libraries typically perform all steps described below transparantly or with minimal effort.
+While OpenID Connect is still in development, there are some working [libraries](http://openid.net/developers/libraries/) out there that can make your life easy. These libraries typically perform all steps described below transparantly or with minimal effort. There are also plugins available for CMSes like Wordpress and Drupal.
 
 If you don't find a library that suits, you can of course write a client on your own.
 
