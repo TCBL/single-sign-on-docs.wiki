@@ -1,4 +1,4 @@
-This page explains how to use Single Sign-On using [OpenID Connect](http://openid.net/connect/), and how to configure the [Gluu Server](https://www.gluu.org/) to start using it. Then a minimalistic demo client is explained.
+This page explains how to use Single Sign-On functionality ***within the TCBL project*** using [OpenID Connect](http://openid.net/connect/), and how to configure the [Gluu Server](https://www.gluu.org/) to start using it. Then a minimalistic demo client is explained.
 
 Before implementing something, it is not a bad idea to read a bit about the protocol first to understand the basics. There is plenty of documentation on the website of OpenID Connect.
 
