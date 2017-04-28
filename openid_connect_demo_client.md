@@ -329,6 +329,8 @@ Client secret: 16931fd3-2acb-4113-a120-4995f11e3048
 
 Later on, you will use this ID and secret to ask for a token to communicate with the OP.
 
+**NOTE:** Do **not** use this link to register your application, it is intended for this demo only!
+
 In the Gluu server (if you have administration rights), you can check if your client is registered by clicking on **OpenID Connect** -> **Clients** ([direct link](https://tcblsso.ilabt.iminds.be/identity/client/inventory)). If you then fill something like `demo` in the search field and click `Search`, you should see the client listed:
 
 ![clients](img/clients.png)
