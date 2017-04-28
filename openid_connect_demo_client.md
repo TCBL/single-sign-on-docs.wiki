@@ -300,7 +300,7 @@ require 'vendor/autoload.php';
 
 // initialize client object, set OP URL, redirect URL and name of the client app.
 $oidc = new OpenIDConnectClient("https://tcblsso.ilabt.iminds.be/");
-$oidc->setRedirectURL('https://tcblsso.ilabt.iminds.be/test/openidconnect/client_example.php');
+$oidc->setRedirectURL('https://tcblsso.ilabt.iminds.be/tcbl/test/openidconnect/client_example.php');
 $oidc->setClientName('openid connect client demo');
 
 // Do the actual registration
@@ -320,7 +320,7 @@ print('Client secret: ' . $client_secret);
 
 ```
 
-Surfing to this page (<https://tcblsso.ilabt.iminds.be/test/openidconnect/register_client.php>) registers a new client with name 'openid connect client demo', and prints the ID and secret of the client, e.g.:
+Surfing to this page (<https://tcblsso.ilabt.iminds.be/tcbl/test/openidconnect/register_client.php>) registers a new client with name 'openid connect client demo', and prints the ID and secret of the client, e.g.:
 
 ```
 Client ID: @!B299.C5FF.69CC.BD4C!0001!67F5.84E6!0008!0C1A.C7DE
@@ -387,7 +387,7 @@ These steps are illustrated in the following diagram:
 ### 4.1 Demo
 
 Our demo allows to sign in and get the name and the email address from the user:
-<https://tcblsso.ilabt.iminds.be/test/openidconnect/>. This is best done in a "clean" browser where you are not logged in in the Gluu server and cookies are deleted, or you will not see the login redirect...
+<https://tcblsso.ilabt.iminds.be/tcbl/test/openidconnect/>. This is best done in a "clean" browser where you are not logged in in the Gluu server and cookies are deleted, or you will not see the login redirect...
 
 This is the code:
 
@@ -399,7 +399,7 @@ require 'vendor/autoload.php';
 $oidc = new OpenIDConnectClient('https://tcblsso.ilabt.iminds.be',
                                 '@!B299.C5FF.69CC.BD4C!0001!67F5.84E6!0008!0C1A.C7DE',
                                 '16931fd3-2acb-4113-a120-4995f11e3048');
-$oidc->setRedirectURL('https://tcblsso.ilabt.iminds.be/test/openidconnect/client_example.php');
+$oidc->setRedirectURL('https://tcblsso.ilabt.iminds.be/tcbl/test/openidconnect/client_example.php');
 
 // makes the server prompt for a login. This implementation takes an array as input
 $prompt = array('prompt' => 'consent', 'display' => 'page');
@@ -427,7 +427,7 @@ $email = $oidc->requestUserInfo('email');
 <p>
 Hello <?php echo $name . ' (' . $email . ')'; ?>
 </p>
-<p><a href="https://tcblsso.ilabt.iminds.be/test/openidconnect/">Back</a>
+<p><a href="https://tcblsso.ilabt.iminds.be/tcbl/test/openidconnect/">Back</a>
 
 </body>
 </html>
