@@ -2,7 +2,7 @@ This page explains how to use Single Sign-On functionality ***within the TCBL pr
 
 Before implementing something, it is not a bad idea to read a bit about the protocol first to understand the basics. There is plenty of documentation on the website of OpenID Connect.
 
-The Gluu-specific documentation on OpenID Connect can be found [here](https://gluu.org/docs/integrate/openid-connect/).
+The Gluu-specific documentation on OpenID Connect can be found [here](https://gluu.org/docs/ce/2.4.4/admin-guide/openid-connect/).
 
 ## 1. Find a client library
 While OpenID Connect is still in development, there are some working [libraries](http://openid.net/developers/libraries/) out there that can make your life easy. These libraries typically perform all steps described below transparantly or with minimal effort. There are also plugins available for CMSes like Wordpress and Drupal.
@@ -12,7 +12,7 @@ If you don't find a library that suits, you can of course write a client on your
 For our demo client, we use [OpenID-Connect-PHP](https://github.com/jumbojett/OpenID-Connect-PHP).
 
 ## 2. Discovery
-An OpenID Connect server uses different endpoints for different tasks, e.g. register a client, authorization, requesting user information, ... and can have a number of configuration options. To automatically get the endpoints and other configuration, the protocol defines [Discovery](http://openid.net/specs/openid-connect-discovery-1_0.html) - [Gluu docs](https://gluu.org/docs/integrate/openid-connect/#discovery). 
+An OpenID Connect server uses different endpoints for different tasks, e.g. register a client, authorization, requesting user information, ... and can have a number of configuration options. To automatically get the endpoints and other configuration, the protocol defines [Discovery](http://openid.net/specs/openid-connect-discovery-1_0.html) - [Gluu docs](https://gluu.org/docs/ce/admin-guide/openid-connect/#configuration-discovery). 
 
 ### 2.1 Find the issuer (optional)
 First, the client needs find the URL of the OpenID Connect Provider (OP), called the issuer. We use a WebFinger request, with a parameter `resource=https://tcblsso.ilabt.iminds.be` (doesn't matter here) and `rel=http://openid.net/specs/connect/1.0/issuer` as defined in the spec.
