@@ -274,7 +274,7 @@ In order to work as expected, the default settings on the server might nog be en
 #### 3.1.1 Scopes
 OpenID Connect lets clients query user information using scopes. as explained [here](http://openid.net/specs/openid-connect-core-1_0.html#ScopeClaims). Upon registration, a client can provide a list of scopes it is interested in. A client cannot ask a claim (= bit of user info, see [Claims](http://openid.net/specs/openid-connect-core-1_0.html#Claims)) that is not included in one of these scopes.
 
-The Gluu server only enables only the `openid` scope by default, which is mandatory, but gives no identifyable user data. So if you want additional scopes to be enabled (and you probably would), you have to enable them.
+The Gluu server only enables the `openid` scope by default, which is mandatory, but gives no identifyable user data. So if you want additional scopes to be enabled (and you probably would), you have to enable them.
 
 * Log in as a user with administration rights at <https://tcblsso.ilabt.iminds.be>.
 * Click on **OpenID Connect** -> **Scopes** in the left panel ([direct link](https://tcblsso.ilabt.iminds.be/identity/scope/inventory)). Click on the `Search` button to list all scopes. You should see something like this:
