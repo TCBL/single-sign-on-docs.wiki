@@ -263,12 +263,12 @@ And gives:
 }
 ```
 
-The client can use this information to register.
+The client can use this information to register. Especially the endpoints are interesting (and also necessary to perform a manual client registration).
 
 ## 3. Client registration
 Before a client can act as a Relying Party (RP) and thus act on behalf of a user, it has to be registered at the OP. Gluu supports [Dynamic Client Registration](http://openid.net/specs/openid-connect-registration-1_0.html) or manual client registration.
 
-### 3.1 Server settings
+### 3.1 Server settings *(only for sysadmins of the Gluu server)*
 In order to work as expected, the default settings on the server might nog be enough. Here are a few settings that might be adjusted.
 
 #### 3.1.1 Scopes
@@ -286,7 +286,7 @@ Only if the last column, `Default` is set to `True`, the scope is enabled. In th
 Now clients that register dynamically will be able to use these scopes.
 
 ### 3.2. Dynamic Client Registration
-OpenID Connect specifies [Dynamic Client Registration](http://openid.net/specs/openid-connect-registration-1_0.html), which allows client applications to register themselves without manual administration on the OP. ([Gluu API doc](https://gluu.org/docs/ce/2.4.4/api-guide/openid-connect-api/#openid-connect-register-client-api)).
+OpenID Connect specifies [Dynamic Client Registration](http://openid.net/specs/openid-connect-registration-1_0.html), which allows client applications to register themselves without manual administration on the OP. ([Gluu API doc](https://gluu.org/docs/ce/2.4.4/api-guide/openid-connect-api/#openid-connect-register-client-api)). Most libraries support this, so this is to prefer above manual registration.
 
 In our PHP [library we use for the demo](https://github.com/jumbojett/OpenID-Connect-PHP), client registration is easy. This is the code:
 
@@ -343,8 +343,9 @@ Listing client info is also possible [using the API](https://gluu.org/docs/ce/2.
 
 ### 3.3 Manual client registration.
 
-Though not recommended, it is sometimes easier to register a client application manually. You need administration rights on the server to do this.
+Though not recommended, it is sometimes easier or the only option to register a client application manually. For client owners: ask us what to do. We will need the right client parameters in order to perform the registration. Hopefully these are documented in your library.
 
+**Only Gluu sysadmins:**
 * Click **OpenID Connect** -> **Clients** , then click the button `Add Client`. ([direct link](https://tcblsso.ilabt.iminds.be/identity/client/manage/add))
 * Then a form is displayed, where you can fill in the required fields and some optional fields, if necessary. 
 * Click `Add` at the bottom.
