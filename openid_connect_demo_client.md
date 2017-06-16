@@ -34,7 +34,7 @@ gives:
 ```
 *Subject* is the given resource, but the client is interested in the `"href": "https://tcblsso.ilabt.iminds.be"` part, as this is the issuer. For our service, it is always the same as the service URL, i.e. `https://tcblsso.ilabt.iminds.be`.
 
-### 2.2 Get the configuration
+### 2.2 Get the server (OP) configuration
 Now that the issuer is known, the client can ask for the configuration of the OP. This is done by sending a GET request to the configuration location of the issuer (which is `/.well-known/openid-configuration`):
 
     $ curl https://tcblsso.ilabt.iminds.be/.well-known/openid-configuration
