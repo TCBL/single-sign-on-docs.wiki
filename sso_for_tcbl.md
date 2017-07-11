@@ -9,7 +9,7 @@ Before continuing to read here, it is a good idea to read a bit about the protoc
 There is plenty of documentation on the website of [OpenID Connect](http://openid.net/connect/).
 
 After reading you should at least remember that there needs to be an ***OpenID Connect Provider (OP)***
-and that each service that wants to use it has to set up a client that implements a ***Relying Party (RP)***.
+and that each service that wants to use it has to set up a client that implements a ***Relying Party (RP)*** .
 
 If you work through this page, your end-users that have signed up for TCBL will be able to sign in to your platform,
 using the steps of the OpenID Connect protocol as explained in [the OpenID Connect core overview](http://openid.net/specs/openid-connect-core-1_0.html#Overview):
