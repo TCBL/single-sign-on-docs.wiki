@@ -1,1 +1,1 @@
-* [Demo SSO client using OpenID Connect](openid_connect_demo_client)
+* [Single Sign On for TCBL](sso_for_tcbl)

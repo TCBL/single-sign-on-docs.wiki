@@ -1,0 +1,177 @@
+# OpenID Connect client demo (PHP language)
+
+This page documents a minimalistic OpenID Connect client in PHP.
+
+The source files of this demo client are available [here](https://github.com/TCBL/single-sign-on-docs/tree/master/demo/oidc/php).
+
+The demo can be visited on line at <https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>.
+Note that the URL of this demo resembles the URL of the TCBL SSO test/development server by coincidence, not on purpose.
+By the way, the demo uses the ***TCBL SSO production server as its OP***.
+
+The step numbers used below correspond to the steps in page [Single Sign On for TCBL](sso_for_tcbl).
+
+For those interested, [here](gluu_server_settings) you can find relevant settings at the TCBL SSO production server's Gluu Server.
+ 
+
+## Step 1: Set up your platform
+
+This is our set up:
+
+- Ubuntu 16.04.02 LTS
+- Apache2 as web server; Certification Authority signed SSL certificate installed
+- PHP installed on the platform and integrated into Apache2:
+```
+sudo apt-get install php libapache2-mod-php
+```
+- during development, modified the following lines in `/etc/php/7.0/apache2/php.ini`:
+```
+display_errors = On
+track_errors = On
+```
+
+## Step 2: Find an OpenID Connect RP library or plugin
+
+We chose library [OpenID-Connect-PHP](https://github.com/jumbojett/OpenID-Connect-PHP)
+(version 0.3.0 at the time of writing).
+
+What we did to install:
+- Install the additional php packages needed and the package manager:
+```
+$ sudo apt-get install php-curl php-json php-xml php-zip composer
+```
+- Make a directory (`.../demo/oidc/php`)and let Apache2 serve it over https (<https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>).
+- Go to that directory
+- Install the library (this will create `composer.json`, `composer.lock` and the directory `vendor`)
+```
+$ composer require jumbojett/openid-connect-php:0.3.*
+```
+- Copy [the demo source files](https://github.com/TCBL/single-sign-on-docs/tree/master/demo/oidc/php) to that directory.
+ 
+## Step 3: Discover the OpenID Connect Provider
+
+We use the issuer at the production server: <https://tcblsso.ilabt.iminds.be>.
+
+We verify the available scopes and claims at <https://tcblsso.ilabt.iminds.be/.well-known/openid-configuration>.
+
+Everything else is work for our client library.
+
+## Step 4: Register your client
+
+Our client library supports dynamic client registration, so this is easy.
+
+We copied the template file `config.php.dist` to effective file `config.php` and completed the lines
+to define our client name and the redirect URL we'll use:
+```
+// === URL of the OpenID Connect Provider (OP)
+// TODO: set to the URL of the OP of your choice
+const OP = 'https://tcblsso.ilabt.iminds.be';
+
+// === URL the OP must redirect to
+// TODO: set to the absolute URL of the page to redirect to after successful login
+const REDIRECT_URL = 'https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/client_example.php';
+
+// === Client name of this demo
+// TODO: set to the name the OP will use for this client
+const CLIENT_NAME = 'OpenID Connect PHP demo client';
+```
+
+The code snippet that will do the dynamic client registration is located in `register_client.php` and looks as follows:
+```php
+// Initialize client object, set OP URL, redirect URL and name of the client app.
+$oidc = new OpenIDConnectClient(OP);
+$oidc->setRedirectURL(REDIRECT_URL);
+$oidc->setClientName(CLIENT_NAME);
+
+// Do the actual registration
+$oidc->register();
+```
+
+A visit to <https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/register_client.php> executes
+this code. If this results in error "The authorization server denied the request", this is probably due
+to dynamic client registration not being enabled at the server! We know whom to contact for this...
+
+But if it completes, the following code in `register_client.php` reads the returned client ID and client secret:
+```php
+// Get client ID and client secret
+$client_id = $oidc->getClientID();
+$client_secret = $oidc->getClientSecret();
+```
+
+Due to the simplicity of this demo, these values are not saved in a database, but printed to the rendered page.
+We have to follow the on screen instructions...
+
+![client_registered](img/client_registered.png)
+
+... and modify our `config.php` as below (values masked with x's):
+```
+// === Client id
+// TODO: set to the value printed for CLIENT_ID by register_client.php at completion of the dynamic client registration
+const CLIENT_ID = '@!xxxx.xxxx.xxxx.xxxx!xxxx!xxxx.xxxx!xxxx!xxxx.xxxx.xxxx.xxxx';
+
+// === Client secret
+// TODO: set to the value printed for CLIENT_SECRET by register_client.php at completion of the dynamic client registration
+const CLIENT_SECRET = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx';
+```
+
+While you're in that file, you can also have a look at the scopes we use in this demo. No need to change the array here:
+```
+// === Scopes needed in this demo
+// - scope 'openid' is obligatory for OpenID Connect to work!
+// - other scopes are client application dependent
+// TODO: modify if needed and make sure these scopes are enabled for this client at the OP
+const SCOPES = array('openid', 'minimum');
+```
+
+## Signing in
+
+Finally the interesting part! Now that we have a client registered and know it's ID and secret, our registered
+users can sign in.
+
+In this demo, you can test this and see the authenticated user information as follows:
+- if you were logged in before, close your browser first to forget your credentials
+- visit <https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>
+- follow the ***Start*** link a first time
+- on the login screen, provide username and password an click ***Login***
+- on the request for permission screen, click ***Allow***
+- have a look at the scopes and claims that are shown as an illustration on the page you're redirected to
+- click ***Home***
+- follow the ***Start*** link a second time
+- note that you are still logged in and you are redirected again without any further user interaction
+
+
+The code to sign in is located in `client_example.php` and looks like:
+```php
+$oidc = new OpenIDConnectClient(OP, CLIENT_ID, CLIENT_SECRET);
+$oidc->setRedirectURL(REDIRECT_URL);
+
+// Prepare authentication
+$prompt = array('prompt' => 'consent', 'display' => 'page');
+$oidc->addAuthParam($prompt);
+
+// Scopes to be authorized by the end-user
+foreach (SCOPES as $scope) {
+        $oidc->addScope($scope);
+}
+
+// Authentication + authorization
+$oidc->authenticate();
+
+```
+
+A code example to get one claim from the authorized user data (e.g. the first name):
+```php
+$fn = $oidc->requestUserInfo('given_name');
+```
+
+In the demo, the test code to get and print all available claims from the authorized user data
+is located in `client_example.php` and looks like (after omitting the overhead lines):
+```php
+// Get all user info at once in one object
+$userinfo = $oidc->requestUserInfo();
+
+foreach (get_object_vars($userinfo) as $key => $value) {
+        print('<dt>' . $key . '</dt><dd>' . $value . '</dd>');
+}
+
+```
+
