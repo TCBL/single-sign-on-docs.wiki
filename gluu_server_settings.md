@@ -1,6 +1,6 @@
-# Gluu server setup needed for SSO demo clients
+# Gluu server setup needed for SSO clients
 
-This page highlights important [Gluu Server](https://www.gluu.org/) settings needed to support SSO demo clients
+This page highlights important [Gluu Server](https://www.gluu.org/) settings needed to support SSO clients
 using OpenID Connect.
 
 The Gluu-specific documentation on OpenID Connect can be found
