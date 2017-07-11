@@ -23,7 +23,7 @@ This is our set up:
 ```
 sudo apt-get install php libapache2-mod-php
 ```
-- during development, modified the following lines in `/etc/php/7.0/apache2/php.ini`:
+- during development, we modify the following lines in `/etc/php/7.0/apache2/php.ini`:
 ```
 display_errors = On
 track_errors = On
@@ -31,10 +31,10 @@ track_errors = On
 
 ## Step 2: Find an OpenID Connect RP library or plugin
 
-We chose library [OpenID-Connect-PHP](https://github.com/jumbojett/OpenID-Connect-PHP)
+We choose library [OpenID-Connect-PHP](https://github.com/jumbojett/OpenID-Connect-PHP)
 (version 0.3.0 at the time of writing).
 
-What we did to install:
+To install:
 - Install the additional php packages needed and the package manager:
 ```
 $ sudo apt-get install php-curl php-json php-xml php-zip composer
@@ -45,7 +45,9 @@ $ sudo apt-get install php-curl php-json php-xml php-zip composer
 ```
 $ composer require jumbojett/openid-connect-php:0.3.*
 ```
-- Copy [the demo source files](https://github.com/TCBL/single-sign-on-docs/tree/master/demo/oidc/php) to that directory.
+
+While at this directory, we copy [our demo source files](https://github.com/TCBL/single-sign-on-docs/tree/master/demo/oidc/php)
+to that directory as well.
  
 ## Step 3: Discover the OpenID Connect Provider
 
@@ -59,7 +61,7 @@ Everything else is work for our client library.
 
 Our client library supports dynamic client registration, so this is easy.
 
-We copied the template file `config.php.dist` to effective file `config.php` and completed the lines
+We copy the template file `config.php.dist` to effective file `config.php` and complete the lines
 to define our client name and the redirect URL we'll use:
 ```
 // === URL of the OpenID Connect Provider (OP)
@@ -113,7 +115,7 @@ const CLIENT_ID = '@!xxxx.xxxx.xxxx.xxxx!xxxx!xxxx.xxxx!xxxx!xxxx.xxxx.xxxx.xxxx
 const CLIENT_SECRET = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx';
 ```
 
-While you're in that file, you can also have a look at the scopes we use in this demo. No need to change the array here:
+While in that file, have a look at the scopes we use in this demo. No need to change the array here:
 ```
 // === Scopes needed in this demo
 // - scope 'openid' is obligatory for OpenID Connect to work!

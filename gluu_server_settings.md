@@ -17,7 +17,7 @@ as explained [here](http://openid.net/specs/openid-connect-core-1_0.html#ScopeCl
 After registration, a client can only have access to scopes enabled for that client.
 
 A client cannot ask a claim
-(= bit of user info, see [Claims](http://openid.net/specs/openid-connect-core-1_0.html#Claims))
+(= bit of user info, see [claims](http://openid.net/specs/openid-connect-core-1_0.html#Claims))
 that is not included in one of the scopes enabled for that client.
 
 To avoid having to enable scopes manually on the server for each client after registration,
@@ -30,6 +30,7 @@ Let's set the following scopes as default scopes:
 - openid (obligatory for OpenID Connect to work)
 - minimum
 
+This is how to do that:
 * Navigate to `OpenID Connect` -> `Scopes`.
 * Click on a scope display name (e.g. openid).
 * Set the Default scope property to True.
@@ -61,14 +62,12 @@ Make sure he/she uses a meaningful client name.
 
 Make sure he/she captures his/her client ID and client secret.
 
-Let him/her set as much info as possible during client registration:
-* Redirect Login URIs
+Let him/her set as much info as possible during client registration, including the redirect Login URI(s).
 
 Let him/her notify you when the dynamic client registration is completed, and provide you:
 * the client name
 * the client ID
 * (not the client secret...)
-* any additional Redirect Login URIs
 
 ### Disable dynamic client registration and complete client information
 

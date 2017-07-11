@@ -134,7 +134,7 @@ The issuer is the value of *href* in the answer. So I was telling the truth...
 
 Now that the issuer is known, you can ask for the detailed configuration of the OP
 to the issuer's configuration location `/.well-known/openid-configuration`.
-This is obligatory if you need to set up your client manually.
+This is obligatory if you need to configure your client manually.
 If your client library supports dynamic client configuration, the library will do this for you (as we'll see later).
 But you may want to check the configuration anyway, e.g. to verify the available scopes and claims.
 
@@ -211,6 +211,7 @@ the registration. This information is usually limited to
 - the name you give to your client.
 
 The API call will return the ***client ID*** and ***client secret*** for you to use in your application.
+***Save these values carefully, because no one else knows them*** !
 
 Note that you'll have to contact us before registering your client: dynamic client registration is disabled by default on our
 server; we'll only open it for a short time interval upon request.
@@ -225,7 +226,10 @@ Though not recommended, manual client registration is sometimes the only option 
 In this case: contact us to do the manual configuration on the TCBL SSO server.
 We will aks you to provide all needed client parameters in order to perform the registration.
 
-We'll provide the ***client ID*** and ***client secret*** for you to use in your application.
+We'll provide your ***client ID*** and ***client secret***.
+
+Use these and the OP configuration information you can retrieve from `https://<server>/.well-known/openid-configuration`
+to configure you client. 
 
 ## Step 5: Develop your application for SSO
 
@@ -246,7 +250,7 @@ Use the following user information.
   - "sub": use this to identify the end-user
   (from the [spec](http://openid.net/specs/openid-connect-core-1_0.html): 'Subject Identifier.
   A locally unique and never reassigned identifier within the Issuer for the End-User,
-  which is intended to be consumed by the Client, e.g., 24400320 or AItOawmwtWwcT0k51BayewNvutrJUqsvl6qs7A4.
+  which is intended to be consumed by the Client, e.g., ***24400320*** or ***AItOawmwtWwcT0k51BayewNvutrJUqsvl6qs7A4*** .
   It MUST NOT exceed 255 ASCII characters in length. The sub value is a case sensitive string')
 - from scope "minimum":
   - "email": the end-user's email address (also used as username to login in our TCBL SSO case)
