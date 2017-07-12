@@ -126,7 +126,7 @@ const SCOPES = array('openid', 'minimum');
 
 ## Signing in
 
-Finally the interesting part! Now that we have a client registered and know it's ID and secret, our registered
+Finally the interesting part! Now that we have a client registered and know its ID and secret, our registered
 users can sign in.
 
 In this demo, you can test this and see the authenticated user information as follows:
