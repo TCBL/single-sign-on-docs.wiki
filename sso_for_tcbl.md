@@ -11,25 +11,25 @@ There is plenty of documentation on the website of [OpenID Connect](http://openi
 After reading you should at least remember that there needs to be an ***OpenID Connect Provider (OP)***
 and that each service that wants to use it has to set up a client that implements a ***Relying Party (RP)*** .
 
-If you work through this page, your end-users that have signed up for TCBL will be able to sign in to your platform,
+If you work through this page, your End-Users that have signed up for TCBL will be able to sign in to your platform,
 using the steps of the OpenID Connect protocol as explained in [the OpenID Connect core overview](http://openid.net/specs/openid-connect-core-1_0.html#Overview):
 
 1. The RP (Client) sends a request to the OpenID Provider (OP).
- **This is a result of the end-user requesting to login at the client's website.**
+ **This is a result of the End-User requesting to login at the client's website.**
 1. The OP authenticates the End-User.
- **This presents the authentication screen to the end-user (see below).**
-1. The OP obtains authorization to use en-user's data.
- **This presents the authorization screens to the end-user (see below).**
+ **This presents the authentication screen to the End-User (see below).**
+1. The OP obtains authorization to use End-User's data.
+ **This presents the authorization screens to the End-User (see below).**
 1. The OP responds with an ID Token and usually an Access Token.
 1. The RP can send a request with the Access Token to the UserInfo Endpoint.
- **Example: the name of the end-user.**
+ **Example: the name of the End-User.**
 1. The UserInfo Endpoint returns Claims about the End-User.
 
 These steps are illustrated in the following diagram:
 
 ![openid_connect_flow](img/openid_connect_flow.png)
 
-These are examples of the screens presented to the end-user during this process.
+These are examples of the screens presented to the End-User during this process.
 Images are captured from the demo mentioned below.
 The layout may change...
 
@@ -86,7 +86,7 @@ When choosing a library or plugin, prefer one that supports Authentication using
 [Authorization Code Flow](http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth), which is summarized as:
 
 1. Client prepares an Authentication Request containing the desired request parameters.
-1. Client sends the request to the Authorization Server.
+1. Client sends the request to the Authorization Server (or Authorization Endpoint at the OP).
 1. Authorization Server Authenticates the End-User.
 1. Authorization Server obtains End-User Consent/Authorization.
 1. Authorization Server sends the End-User back to the Client with an Authorization Code.
@@ -247,21 +247,21 @@ Only use the following scopes. Access to other scopes is not granted.
 
 Use the following user information.
 - from scope "openid":
-  - "sub": use this to identify the end-user
+  - "sub": use this to identify the End-User
   (from the [spec](http://openid.net/specs/openid-connect-core-1_0.html): 'Subject Identifier.
   A locally unique and never reassigned identifier within the Issuer for the End-User,
   which is intended to be consumed by the Client, e.g., ***24400320*** or ***AItOawmwtWwcT0k51BayewNvutrJUqsvl6qs7A4*** .
   It MUST NOT exceed 255 ASCII characters in length. The sub value is a case sensitive string')
 - from scope "minimum":
-  - "email": the end-user's email address (also used as username to login in our TCBL SSO case)
-  - "given_name": the end-user's first name
-  - "family_name": the end-user's last name (including middle name, if there is one)
+  - "email": the End-User's email address (also used as username to login in our TCBL SSO case)
+  - "given_name": the End-User's first name
+  - "family_name": the End-User's last name (including middle name, if there is one)
 
 ### Display of login page
 Let the login page and authorization page appear as a replacement (redirect) of the current website contents.
 This means you don't set parameter "display" to value "popup" in the authentication request.
 
 ### User accounts
-Do not duplicate TCBL user accounts into your platform's local accounts (if any). Instead, identify end-users that
+Do not duplicate TCBL user accounts into your platform's local accounts (if any). Instead, identify End-Users that
 are logged in using TCBL SSO by their "sub" user information field (as given above in the scopes).
 
