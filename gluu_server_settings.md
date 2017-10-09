@@ -44,6 +44,9 @@ This is how to do that:
 
 ## Dynamic client registration
 
+As an example, the [demo client using the PHP programming language](openid_connect_php_client_demo) supports dynamic
+client registration.
+
 ### Enable dynamic client registration
 
 Do this only on customer request and disable again as soon as possible.
@@ -90,6 +93,9 @@ Complete client information immediately.
 
 ## Manual client registration
    
+As an example, the [Wordpress openid connect plugin example](openid_connect_wp_plugin_example) requires manual
+client registration.
+
 * Navigate to `OpenID Connect`-> `Clients`, then click the button `Add Client`.
 * Then a form is displayed, where you can fill in the required fields and some optional fields, if necessary. 
 * Click `Add` at the bottom.
