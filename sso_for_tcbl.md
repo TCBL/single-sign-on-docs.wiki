@@ -238,7 +238,7 @@ Below some simple guidelines for development/adaption of your application for SS
 ### Login button
 Use the "Login with TCBL" logo to create a login button in your application.
 This standard logo will make TCBL login recognisable over all associated services.
-The logo can be found at <https://tcblsso.ilabt.iminds.be:8443/resources/logos/login-with-TCBL.png>.
+The logo can be found at <https://tcblsso.ilabt.iminds.be/resources/logos/login-with-TCBL.png>.
 
 ### Scopes
 Only use the following scopes. Access to other scopes is not granted.
