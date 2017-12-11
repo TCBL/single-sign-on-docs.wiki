@@ -92,8 +92,6 @@ Disable client registration as soon as the customer notifies you about the compl
 * Add any additional Login Redirect URIs.
 * Then click the `Update` button.
 
-![clientinfo](img/clientinfo.png)
-
 ## Manual client registration
    
 As an example, the [Wordpress openid connect plugin example](openid_connect_wp_plugin_example) requires manual
