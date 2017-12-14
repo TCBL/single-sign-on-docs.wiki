@@ -6,8 +6,10 @@ using OpenID Connect.
 The Gluu-specific documentation on OpenID Connect can be found
 [here](https://gluu.org/docs/ce/3.0.2/admin-guide/openid-connect/).
 
-The information on this page is indicative for people implementing a client but needed for
-administrators of the OpenID Connect Provider.
+The information on this page is intended for administrators of the OpenID Connect Provider.
+
+**For people implementing a client it is indicative only**.
+
 
 ## Default scopes
 
