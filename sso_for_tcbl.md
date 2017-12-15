@@ -59,9 +59,9 @@ It can also be used as a code example or as a test on your own platform.
 
 ### What a service provider making use of TCBL SSO needs to provide
 
-**Each provider of a service is an RP and has to set up his own client.**
+**Each provider of a service is an RP and has to set up his own client and integrate TCBL SSO.**
 
-Below follows a step by step guide for setting up your own client.
+Below follows a step by step guide for setting up your own client and some guidelines for integrating SSO into your application.
 
 ## Step 1: Set up your platform
 
@@ -231,14 +231,7 @@ We'll provide your ***client ID*** and ***client secret***.
 Use these and the OP configuration information you can retrieve from `https://<server>/.well-known/openid-configuration`
 to configure you client. 
 
-## Step 5: Develop your application for SSO
-
-Below some simple guidelines for development/adaption of your application for SSO.
-
-### Login button
-Use the "Login with TCBL" logo to create a login button in your application.
-This standard logo will make TCBL login recognisable over all associated services.
-The logo can be found at <https://tcblsso.ilabt.iminds.be/resources/logos/login-with-TCBL.png>.
+## Guidelines for integrating SSO into your application
 
 ### Scopes
 Only use the following scopes. Access to other scopes is not granted.
@@ -257,11 +250,17 @@ Use the following user information.
   - "given_name": the End-User's first name
   - "family_name": the End-User's last name (including middle name, if there is one)
 
+### Login button
+If possible, use the "Login with TCBL" logo to create a login button in your application.
+This standard logo will make TCBL login recognisable over all associated services.
+The logo can be found at <https://tcblsso.ilabt.iminds.be/resources/logos/login-with-TCBL.png>.
+
 ### Display of login page
 Let the login page and authorization page appear as a replacement (redirect) of the current website contents.
 This means you don't set parameter "display" to value "popup" in the authentication request.
 
-### User accounts
-Do not duplicate TCBL user accounts into your platform's local accounts (if any). Instead, identify End-Users that
-are logged in using TCBL SSO by their "sub" user information field (as given above in the scopes).
+### TCBL user information
+If possible, do not duplicate TCBL user information into your platform's local database. Instead, identify End-Users that
+are logged in using TCBL SSO by their "sub" user information field (as given above in the scopes) and update
+user information at every login from the available scopes.
 
