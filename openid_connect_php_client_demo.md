@@ -4,7 +4,7 @@ This page documents a minimalistic OpenID Connect client in PHP.
 
 The source files of this demo client are available [here](https://github.com/TCBL/single-sign-on-docs/tree/master/demo/oidc/php).
 
-The demo can be visited on line at <https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>.
+The working demo can be visited on line at <https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>.
 Note that the URL of this demo resembles the URL of the TCBL SSO test/development server by coincidence, not on purpose.
 By the way, the demo uses the ***TCBL SSO production server as its OP***.
 
@@ -74,7 +74,7 @@ const REDIRECT_URL = 'https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/client_e
 
 // === Client name of this demo
 // TODO: set to the name the OP will use for this client
-const CLIENT_NAME = 'OpenID Connect PHP demo client';
+const CLIENT_NAME = 'temptemptemp OpenID Connect PHP demo client';
 ```
 
 The code snippet that will do the dynamic client registration is located in `register_client.php` and looks as follows:
