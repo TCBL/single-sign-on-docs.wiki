@@ -2,7 +2,7 @@
 
 This page documents a minimalistic OpenID Connect client in PHP.
 
-The source files of this demo client are available [here](https://github.com/TCBL/single-sign-on-docs/tree/master/demo/oidc/php).
+The source files of this demo client are available from Github and cloned below.
 
 The working demo can be visited on line at <https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>.
 Note that the URL of this demo resembles the URL of the TCBL SSO test/development server by coincidence, not on purpose.
@@ -23,7 +23,7 @@ This is our set up:
 ```
 sudo apt-get install php libapache2-mod-php
 ```
-- during development, we modify the following lines in `/etc/php/7.0/apache2/php.ini`:
+- During development, we modify the following lines in `/etc/php/7.0/apache2/php.ini`:
 ```
 display_errors = On
 track_errors = On
@@ -31,31 +31,33 @@ track_errors = On
 
 ## Step 2: Find an OpenID Connect RP library or plugin
 
-We choose library [OpenID-Connect-PHP](https://github.com/jumbojett/OpenID-Connect-PHP)
+We chose library [OpenID-Connect-PHP](https://github.com/jumbojett/OpenID-Connect-PHP)
 (version 0.3.0 at the time of writing).
 
-To install:
+Before installing the library in a suitable directory, let's create such a directory,
+with our own source files cloned from Github and lets go to it:
+```
+$ cd <a-parent-directory>
+$ git clone https://github.com/TCBL/single-sign-on-docs
+$ cd single-sign-on-docs/demo/oidc/php
+```
+Let Apache2 serve this directory over https, e.g. <https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>. 
+
+For the library:
 - Install the additional php packages needed and the package manager:
 ```
 $ sudo apt-get install php-curl php-json php-xml php-zip composer
 ```
-- Make a directory (`.../demo/oidc/php`)and let Apache2 serve it over https (<https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>).
-- Go to that directory
-- Install the library (this will create `composer.json`, `composer.lock` and the directory `vendor`)
+- Install the library (this will create `composer.json`, `composer.lock` and the directory `vendor`, containing the library):
 ```
 $ composer require jumbojett/openid-connect-php:0.3.*
 ```
-
-While at this directory, we copy [our demo source files](https://github.com/TCBL/single-sign-on-docs/tree/master/demo/oidc/php)
-to that directory as well.
  
 ## Step 3: Discover the OpenID Connect Provider
 
-We use the issuer at the production server: <https://tcblsso.ilabt.iminds.be>.
+The issuer is our TCBL Single Sign On production server: `https://tcblsso.ilabt.iminds.be`.
 
-We verify the available scopes and claims at <https://tcblsso.ilabt.iminds.be/.well-known/openid-configuration>.
-
-Everything else is work for our client library.
+We can view its configuration at <https://tcblsso.ilabt.iminds.be/.well-known/openid-configuration>. Have a look at the URLs and the claims.
 
 ## Step 4: Register your client
 
