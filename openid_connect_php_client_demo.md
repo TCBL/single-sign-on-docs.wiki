@@ -123,7 +123,7 @@ While in that file, have a look at the scopes we use in this demo. No need to ch
 // - scope 'openid' is obligatory for OpenID Connect to work!
 // - other scopes are client application dependent
 // TODO: modify if needed and make sure these scopes are enabled for this client at the OP
-const SCOPES = array('openid', 'minimum');
+const SCOPES = array('openid', 'minimum', 'extended', 'tcblinfo');
 ```
 
 ## Signing in

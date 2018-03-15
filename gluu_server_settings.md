@@ -1,17 +1,11 @@
-# Gluu server setup needed for SSO clients
+# Gluu server settings for SSO clients
 
-This page highlights important [Gluu Server](https://www.gluu.org/) settings needed to support SSO clients
-using OpenID Connect.
+This page highlights [Gluu Server](https://www.gluu.org/) settings of interest to SSO clients using OpenID Connect.
 
 The Gluu-specific documentation on OpenID Connect can be found
 [here](https://gluu.org/docs/ce/3.0.2/admin-guide/openid-connect/).
 
-The information on this page is intended for administrators of the OpenID Connect Provider.
-
-**For people implementing a client it is indicative only**.
-
-
-## Default scopes
+## Scopes
 
 OpenID Connect lets clients query user information using scopes
 as explained [here](http://openid.net/specs/openid-connect-core-1_0.html#ScopeClaims).
@@ -23,45 +17,35 @@ A client cannot ask a claim
 that is not included in one of the scopes enabled for that client.
 
 To avoid having to enable scopes manually on the server for each client after registration,
-you can select some scopes as default scopes.
+some scopes are selected as **default scopes**. Here they are:
 
-These scopes will then automatically be enabled for each client registered after this action.
-Note that the action is not retro-active, i.e. scopes set as default are not added to clients that were already registered earlier.
+- `openid` (obligatory for OpenID Connect to work)
+- `minimum` (providing claims `given_name`, `family_name`, `email`)
+- `extended` (providing claim `extended_picture_url`)
 
-Let's set the following scopes as default scopes:
-- openid (obligatory for OpenID Connect to work)
-- minimum
+This is a non-default scope, of interest to selected clients only:
+- `tcblinfo` (providing claims `tcbl_pp`, `tcbl_nl`)
 
-This is how to do that:
-* Navigate to `OpenID Connect` -> `Scopes`.
-* Click on a scope display name (e.g. openid).
-* Set the Default scope property to True.
-* Then click the `Update` button.
-* Navigate again to `OpenID Connect` -> `Scopes`.
-* Check that all wanted scopes and no others display *True* in the column *Default*.
+The following table documents claims handling attributes that where added for the TCBL project specifically.
 
-![default_scope](img/default_scope.png)
-
-![default_scope_check](img/default_scope_check.png)
+| Scope name | oxAuth claim name | Description |
+| ----- | ----------------- | --------------- |
+| extended | extended_picture_url | String containing the user profile picture URL, e.g.: `https://tcblsso.ilabt.iminds.be/usermanager/p/pp/abcdef`, `_` (meaning no picture) or no value (equivalent to `_`) |
+| tcblinfo | tcbl_nl | String indicating whether the user is subscribed to the TCBL newsletter, `true`, `false` or no value (equivalent to `false`) |
+| tcblinfo | tcbl_pp | String indicating whether the user accepted the TCBL privacy policy, `true`, `false` or no value (equivalent to `false`) |
 
 ## Dynamic client registration
 
 As an example, the [demo client using the PHP programming language](openid_connect_php_client_demo) supports dynamic
 client registration.
 
-### Enable dynamic client registration
+These are the steps taken by the Gluu server administrator to support dynamic registration of a new client:
 
-Do this only on customer request and disable again as soon as possible.
-Let the expiration time at its default value.
-This means registration is normally only valid for 24 hours...
+### 1. Enable dynamic client registration
 
-* Navigate to `Configuration` -> `JSON Configuration` -> `OxAuth Configuration`.
-* Set the value fo attribute `dynamicRegistrationEnabled` to `true`.
-* Then click the `Save Configuration` button.
+Enable client registration temporaily. We don't want our server to be open for dynamic client registration all the time.
 
-![dynregistration](img/dynreg.png)
-
-### Let the customer execute client registration
+### 2. Let the customer execute client registration
 
 Make sure he/she uses a meaningful client name.
 
@@ -74,36 +58,20 @@ Let him/her notify you when the dynamic client registration is completed, and pr
 * the client ID
 * (not the client secret...)
 
-### Disable dynamic client registration
+### 3. Disable dynamic client registration
 
 Disable client registration as soon as the customer notifies you about the completion of dynamic client registration.
 
-* Navigate to `Configuration` -> `JSON Configuration` -> `OxAuth Configuration`.
-* Set the value of attribute `dynamicRegistrationEnabled` to `false`.
-* Then click the `Save Configuration` button.
+### 4. Complete client information
 
-![no_dynregistration](img/no_dynreg.png)
-
-### Complete client information immediately
-
-* Navigate to `OpenID Connect` -> `Clients` -> `(the client with the given name and ID)`.
-* Set the value of attribute `Logo URI` to `https://tcblsso.ilabt.iminds.be/resources/logos/login-with-TCBL.png`.
-* Set the value of attribute `Pre-Authorization` to `False`; this will require the authorization page after login to a site.
-* Set the value of attribute `Persist Client Authorizations` to `True`; this will skip the authorization page for all logins to a site except the first one.
-* Set the value of attribute `Client Secret Expires` to `1/1/30 12:00` (which is probably long enough).
-* Add any additional Login Redirect URIs.
-* Then click the `Update` button.
+Additional settings such as additional scopes, client secret expiry time, persistent client authorizations can be done now.
 
 ## Manual client registration
    
 As an example, the [Wordpress openid connect plugin example](openid_connect_wp_plugin_example) requires manual
 client registration.
 
-* Navigate to `OpenID Connect`-> `Clients`, then click the button `Add Client`.
-* Then a form is displayed, where you can fill in the required fields and some optional fields, if necessary. 
-* Click `Add` at the bottom.
-
-Complete client information as documented above for dynamically registered clients.
+For such clients, everything has to be configured from scratch...
    
 For a full explanation, see the
 [Gluu docs](https://gluu.org/docs/ce/latest/admin-guide/openid-connect/#client-registration-configuration).
