@@ -2,7 +2,7 @@
 
 This page documents a minimalistic OpenID Connect client in PHP.
 
-The source files of this demo client are available from Github and cloned below.
+The source files of this demo client are available from Github and instructions on how to clone are given below.
 
 The working demo can be visited on line at <https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>.
 Note that the URL of this demo resembles the URL of the TCBL SSO test/development server by coincidence, not on purpose.
@@ -74,6 +74,10 @@ const OP = 'https://tcblsso.ilabt.iminds.be';
 // TODO: set to the absolute URL of the page to redirect to after successful login
 const REDIRECT_URL = 'https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/client_example.php';
 
+// === URL the OP must redirect to after logout
+// TODO: set to the absolute URL of the page to redirect to after successful logout
+const LOGOUT_REDIRECT_URL = 'https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php';
+
 // === Client name of this demo
 // TODO: set to the name the OP will use for this client
 const CLIENT_NAME = 'temptemptemp OpenID Connect PHP demo client';
@@ -117,14 +121,8 @@ const CLIENT_ID = '@!xxxx.xxxx.xxxx.xxxx!xxxx!xxxx.xxxx!xxxx!xxxx.xxxx.xxxx.xxxx
 const CLIENT_SECRET = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx';
 ```
 
-While in that file, have a look at the scopes we use in this demo. No need to change the array here:
-```
-// === Scopes needed in this demo
-// - scope 'openid' is obligatory for OpenID Connect to work!
-// - other scopes are client application dependent
-// TODO: modify if needed and make sure these scopes are enabled for this client at the OP
-const SCOPES = array('openid', 'minimum', 'extended', 'tcblinfo');
-```
+... and contact the TCBL Single Sign On server admin to complete the settings that can't be done through the dynamic client registration.
+ 
 
 ## Signing in
 
@@ -134,13 +132,17 @@ users can sign in.
 In this demo, you can test this and see the authenticated user information as follows:
 - if you were logged in before, close your browser first to forget your credentials
 - visit <https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>
-- follow the ***Start*** link a first time
-- on the login screen, provide username and password an click ***Login***
-- on the request for permission screen, click ***Allow***
-- have a look at the scopes and claims that are shown as an illustration on the page you're redirected to
-- click ***Home***
+- follow the ***Start*** link a first time; you will be redirected to the OP and it will display the login screen
+- on the login screen, provide username and password an click ***Login***; the OP will display a request for permission screen
+- on the request for permission screen, click ***Allow***; the OP will redirect you to the `REDIRECT_URL` (client_example.php of our demo)
+- have a look at the scopes and claims that are shown as an illustration on the example page you're in
+- click ***Back***; this will return you to the home page of the demo
 - follow the ***Start*** link a second time
-- note that you are still logged in and you are redirected again without any further user interaction
+- note that you are still logged in and the OP skips the login screen and the request for permission screen; you're redirected
+ to the `REDIRECT_URL` immediately
+- click ***Logout***; the OP will log you out and redirect you to the `LOGOUT_REDIRECT_URL` (the home page of our demo).
+- follow the ***Start*** link a third time; since we are logged out, the behaviour now is the same as when clicked it the first time.
+
 
 
 The code to sign in is located in `client_example.php` and looks like:
@@ -159,7 +161,6 @@ foreach (SCOPES as $scope) {
 
 // Authentication + authorization
 $oidc->authenticate();
-
 ```
 
 A code example to get one claim from the authorized user data (e.g. the first name):
@@ -176,6 +177,36 @@ $userinfo = $oidc->requestUserInfo();
 foreach (get_object_vars($userinfo) as $key => $value) {
         print('<dt>' . $key . '</dt><dd>' . $value . '</dd>');
 }
-
 ```
 
+Clicking the *Logout* link in `client_example.php`, triggers a Javascript function that submits a hidden form...
+```php
+...
+    <script type="text/javascript">
+        window.onload = function() {
+          var a = document.getElementById("logoutlink");
+          a.onclick = function() {
+            document.getElementById("logoutform").submit();
+            return false;
+          }
+        }
+    </script>
+...
+<a href="#" id="logoutlink">Logout</a>
+...
+<form style="display:none" name="logoutform" id="logoutform" action="logout.php" method="POST">
+    <input type="hidden" name="accessToken" value="<?php echo $oidc->getAccessToken(); ?>" />
+</form>
+```
+
+... which posts the needed `accessToken` to `logout.php`, where the library's `signOut()` method is finally called:
+```php
+$accessToken =$_REQUEST['accessToken'];
+$oidc = new OpenIDConnectClient(OP, CLIENT_ID, CLIENT_SECRET);
+$oidc->signOut($accessToken, LOGOUT_REDIRECT_URL);
+```
+
+
+
+
+ 
