@@ -122,6 +122,7 @@ const CLIENT_SECRET = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx';
 ```
 
 ... and contact the TCBL Single Sign On server admin to complete the settings that can't be done through the dynamic client registration.
+The Logout redirect URL is optional.
  
 
 ## Signing in
@@ -140,6 +141,8 @@ In this demo, you can test this and see the authenticated user information as fo
 - follow the ***Start*** link a second time
 - note that you are still logged in and the OP skips the login screen and the request for permission screen; you're redirected
  to the `REDIRECT_URL` immediately
+
+If a Logout redirect URL was registered, you can test logout as well:
 - click ***Logout***; the OP will log you out and redirect you to the `LOGOUT_REDIRECT_URL` (the home page of our demo).
 - follow the ***Start*** link a third time; since we are logged out, the behaviour now is the same as when clicked it the first time.
 
@@ -178,6 +181,8 @@ foreach (get_object_vars($userinfo) as $key => $value) {
         print('<dt>' . $key . '</dt><dd>' . $value . '</dd>');
 }
 ```
+
+What follows is only working if a Logout redirect URL was registered.
 
 Clicking the *Logout* link in `client_example.php`, triggers a Javascript function that submits a hidden form...
 ```php
