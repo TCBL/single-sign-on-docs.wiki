@@ -22,6 +22,7 @@ some scopes are selected as **default scopes**. Here they are:
 - `openid` (obligatory for OpenID Connect to work)
 - `minimum` (providing claims `given_name`, `family_name`, `email`)
 - `extended` (providing claim `extended_picture_url`)
+- `tcblactivity` (providing claim `tcbl_am`)
 
 This is a non-default scope, of interest to selected clients only:
 - `tcblinfo` (providing claims `tcbl_pp`, `tcbl_nl`)
@@ -31,6 +32,7 @@ The following table documents claims handling attributes that where added for th
 | Scope name | oxAuth claim name | Description |
 | ----- | ----------------- | --------------- |
 | extended | extended_picture_url | String containing the user profile picture URL, e.g.: `https://tcblsso.ilabt.iminds.be/usermanager/p/pp/abcdef`, `_` (meaning no picture) or no value (equivalent to `_`) |
+| tcblactivity | tcbl_am | String indicating whether the user allowed to monitor TCBL activity, `true`, `false` or no value (equivalent to `false`) |
 | tcblinfo | tcbl_nl | String indicating whether the user is subscribed to the TCBL newsletter, `true`, `false` or no value (equivalent to `false`) |
 | tcblinfo | tcbl_pp | String indicating whether the user accepted the TCBL privacy policy, `true`, `false` or no value (equivalent to `false`) |
 
