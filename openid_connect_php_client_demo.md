@@ -35,15 +35,27 @@ We chose library [OpenID-Connect-PHP](https://github.com/jumbojett/OpenID-Connec
 (version 0.3.0 at the time of writing).
 
 Before installing the library in a suitable directory, let's create such a directory,
-with our own source files cloned from Github and lets go to it:
+and initialize it with our own source files copied from Github:
 ```
-$ cd <a-parent-directory>
+$ mkdir -p <a-webroot-directory>/demo/oidc/php
+
+$ mkdir <a-temp-directory>
+$ cd <a-temp-directory>
 $ git clone https://github.com/TCBL/single-sign-on-docs
-$ cd single-sign-on-docs/demo/oidc/php
+$ cp -ar single-sign-on-docs/demo/oidc/php <a-webroot-directory>/demo/oidc/php
+$ cd ..
+$ rm -rf <a-temp-directory>
 ```
-Let Apache2 serve this directory over https, e.g. <https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>. 
+Let Apache2 serve the `<a-webroot-directory>` over https.
+
+A working example lives on server `tcblsso2.ilabt.imec.be`,  where `<a-webroot-directory>` equals `/srv/web`.
+The PHP demo is accessible at <https://tcblsso2.ilabt.imec.be:8443/demo/oidc/php/>. 
 
 For the library:
+- Go to the demo directory:
+```
+$ cd <a-webroot-directory>/demo/oidc/php
+```
 - Install the additional php packages needed and the package manager:
 ```
 $ sudo apt-get install php-curl php-json php-xml php-zip composer
